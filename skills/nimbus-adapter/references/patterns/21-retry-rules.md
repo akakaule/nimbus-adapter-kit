@@ -92,7 +92,7 @@ wrapper: `policies.GetRetryPolicy(eventTypeId, new EventContextHandlerException(
 ## Provenance
 
 - Typed rules with bounded jitter, a Retry-After hint and no default policy (NimBus BC sample,
-  NimBus 5.6.0 source).
+  NimBus 5.15.1 source).
 - Lock renewal raised to 10 minutes after the ServiceClient retry outlived it, and a per-message
   retry budget (production CE and F&O adapters).
 - Adapters without any retry policy needed an operator for every 429 (production CRM adapters).

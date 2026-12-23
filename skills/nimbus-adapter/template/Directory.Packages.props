@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- One NimBus version for every Akaule.NimBus.* package. Upgrade NimBus by changing this line;
          keep it equal to the NimBus version your Resolver and WebApp run. -->
-    <NimBusVersion>5.6.0</NimBusVersion>
+    <NimBusVersion>5.15.1</NimBusVersion>
     <AspireVersion>17.0.0</AspireVersion>
   </PropertyGroup>
 
