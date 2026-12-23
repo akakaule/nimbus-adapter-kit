@@ -68,9 +68,11 @@ subscriber.UseInbox(inbox =>
     ```
 
     One dedicated table; the adapter's identity gets *Storage Table Data Contributor* on that
-    table only. It stores hashes and timestamps, no payloads. Each endpoint is one partition, and
-    one cleanup pass removes at most 1,000 expired receipts per instance, so for a busy endpoint
-    shorten `CleanupInterval` or use SQL (NimBus `docs/inbox-pattern.md`).
+    table only. It stores hashes and timestamps, no payloads. Each endpoint is one partition. Each
+    purge call removes at most 1,000 expired receipts, and one cleanup pass repeats batches until
+    the backlog is cleared or `CleanupTimeBudget` (default 5 minutes) runs out; if cleanup logs
+    budget-exhausted warnings on a busy endpoint, raise `CleanupTimeBudget`, shorten
+    `CleanupInterval`, or use SQL (NimBus `docs/inbox-pattern.md`).
 
 ## Per system
 

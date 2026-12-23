@@ -3,7 +3,7 @@
 ## 0.2.0 (unreleased)
 
 Fixes from a cross-model (Codex) review of 0.1.0, the template options it found missing, and the
-move to NimBus 5.6.
+move to NimBus 5.15.1.
 
 - **NimBus 5.15.1** (was 5.6.0); Release restores were stopped by NU1903 on `YamlDotNet` 18.1.0
   and `Microsoft.Bcl.Cryptography` 10.0.15.
