@@ -8,6 +8,11 @@ move to NimBus 6.0.0.
 - **NimBus 6.0.0** (was 5.15.1): template default and pin, `SessionIdleTimeout` 1 s default note,
   PII Reader guidance in pattern 25 and the review checklist, `--environment-setting` note in
   pattern 28, removed 6.0.0 APIs and unversioned `/api/*` routes in `eng/check-content.ps1`.
+- **Valid `[Sensitive]` attributes on sample events.** Changed `Email` on `UpstreamAccountUpdated`
+  and `ExternalSystemAccountUpdated` (and pattern 01) from `[Sensitive(Mode = MaskMode.PartialReveal)]`
+  (missing `Reveal > 0`, which caused HTTP 500 on WebApp endpoint queries) to `[Sensitive]`
+  (`MaskMode.Redact`), and added a `CatalogTests` guard using `EventJsonMasker`. Adapters generated
+  from 0.1.0/0.2.0 until now: add `Reveal = <n>` or switch to `[Sensitive]`.
 - **NimBus 5.15.1** (was 5.6.0); Release restores were stopped by NU1903 on `YamlDotNet` 18.1.0
   and `Microsoft.Bcl.Cryptography` 10.0.15.
 - **NimBus 5.6.0** (was 4.2.0). The 4.2.0 pins no longer restored in Release: NuGet audit flags

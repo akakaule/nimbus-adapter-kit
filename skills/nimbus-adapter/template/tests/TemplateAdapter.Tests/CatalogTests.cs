@@ -2,6 +2,7 @@
 using System.Reflection;
 using NimBus.Core;
 using NimBus.Core.Events;
+using NimBus.Core.Messages.PII;
 using TemplateAdapter.Adapter;
 #if (ContractsPackage)
 using CatalogPlatform = PLATFORM_TYPE;
@@ -114,5 +115,14 @@ public sealed class CatalogTests
         {
             Assert.IsNotNull(type.GetCustomAttribute<System.ComponentModel.DescriptionAttribute>(), $"{type.Name} has no [Description].");
         }
+    }
+
+    [TestMethod]
+    public void EveryEvent_HasValidSensitiveAttributes()
+    {
+        // EventJsonMasker validates every [Sensitive] attribute on the catalog (for example,
+        // MaskMode.PartialReveal requires Reveal > 0); an invalid attribute fails WebApp requests
+        // with HTTP 500 at run time.
+        _ = new EventJsonMasker(Catalog);
     }
 }
