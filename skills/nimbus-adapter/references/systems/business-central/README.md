@@ -323,7 +323,7 @@ The template's `HttpFailure` classifies failures by HTTP status. This table adds
 
 **What the failure text contains**
 
-- NimBus stores the exception message verbatim on the failed message and doesn't mask it. BC's `error.message` can echo field values, so no failure text from the snippet contains a response body.
+- NimBus records failure text in message history. Keep personal data and request or response bodies out of it. The WebApp scrubs sensitive values for readers without PII Reader. BC's `error.message` can echo field values, so no failure text from the snippet contains a response body.
 - The text names the operation (with the external id), the method, the path without its query string, the status, and BC's `error.code`. The template's `HttpFailure.SanitizeErrorCode` keeps the code only if it looks like one: letters, digits and `_ . -`, at most 64 characters. So `Application_DialogException` and similar codes reach the operator, while free text is dropped.
 - A malformed `200` on the lookup reads "… → 200 OK. The response is not the OData collection the adapter expects".
 

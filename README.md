@@ -30,7 +30,7 @@ The template generates a Worker / Container App adapter with:
 - the NimBus wiring;
 - typed client failures, retry rules, a circuit breaker and an inbox;
 - a vendor-API simulator;
-- 72 to 88 tests, depending on the options;
+- 72–88 tests with local contracts, 62 with package contracts (one initially skipped);
 - an Aspire AppHost that runs the whole stack locally (the NimBus Service Bus emulator, Resolver
   and WebApp included), Bicep and an Azure DevOps pipeline.
 

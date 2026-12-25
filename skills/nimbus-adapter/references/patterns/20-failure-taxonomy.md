@@ -29,8 +29,9 @@ re-read and retry once; see the system pack).
 The template's `Clients/` implements this: `HttpFailure.SendAsync` and `ThrowOnFailureAsync`, plus
 the three exception types.
 
-- **The failure message carries what an operator needs, and nothing personal.** NimBus stores the
-  exception type and message verbatim in the audit trail and does **not** mask them. The format is:
+- **The failure message carries what an operator needs, and nothing personal.** NimBus records
+  failure text in message history. Keep personal data and request or response bodies out of it. The
+  WebApp scrubs sensitive values for readers without PII Reader. The format is:
   `"{operation} failed: {api} {METHOD} {path} → {status} {reason}. Error code: {code}."`
   - It never contains a request or response body. Vendor error messages echo field values (names,
     e-mail addresses), and truncating them doesn't remove that.

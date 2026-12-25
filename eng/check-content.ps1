@@ -16,7 +16,8 @@ $skillRoot = Join-Path $root 'skills'
 $failures = [System.Collections.Generic.List[string]]::new()
 
 # 1. API names and routes that do not exist (or were removed) in NimBus 6.0. Keep this list in step
-#    with the NimBus version the template pins.
+#    with the NimBus version the template pins; only include patterns that identify a removed API or
+#    route without false alarms.
 $staleApis = @(
     @{ Pattern = '\bPublishAsync\('; Reason = 'IPublisherClient has Publish(...), not PublishAsync' }
     @{ Pattern = '\bRespondAsync\('; Reason = 'request/reply uses AddRequestHandler + IRequestHandler' }
@@ -26,13 +27,46 @@ $staleApis = @(
     @{ Pattern = '\bRuleKey<'; Reason = 'retry rules match exception types: AddExceptionRule<TException>(policy)' }
     @{ Pattern = 'AddExceptionRule\(RuleKey'; Reason = 'retry rules match exception types: AddExceptionRule<TException>(policy)' }
     @{ Pattern = '\bSendContinuationRequestToSelf\b'; Reason = 'removed in NimBus 6.0.0' }
-    @{ Pattern = '\bDeferredSequenceNumbers\b'; Reason = 'removed from SessionState in NimBus 6.0.0' }
     @{ Pattern = '\bNimBusServiceBusEmulatorHandle\b'; Reason = 'replaced by NimBusServiceBusEmulatorProjectHandle in NimBus 6.0.0' }
     @{ Pattern = '\bAddNimBusServiceBusEmulator<'; Reason = 'replaced by AddNimBusServiceBusEmulatorProject(name, projectPath) in NimBus 6.0.0' }
-    @{ Pattern = '\.Handle\([^,\r\n]+,\s*sessionActions\b'; Reason = 'removed in NimBus 6.0.0; pass messageActions before sessionActions' }
-    @{ Pattern = '\bGet(EndpointMetrics|EndpointLatencyMetrics|FailedMessageInsights)\([^,\r\n]+\)'; Reason = 'single-argument IMetricsStore overloads were removed in NimBus 6.0.0; pass (from, to)' }
-    @{ Pattern = '(?<![A-Za-z0-9_/-])/api/(access-control|admin|agent|alert-rules|app|approvals|audits|auth|endpoint|event|event-types|failed|heartbeat|integration-intelligence|me|messages|metadata|metadatashort|metrics|monitor|storagehook)\b'; Reason = 'unversioned NimBus REST routes were removed in NimBus 6.0.0; use /api/v1/...' }
+    @{ Pattern = '(?i)(?:https?://[^/\s"''`]+/|(?<![A-Za-z0-9_./-])/?)api/(access-control|agent|alert-rules|app/stats|approvals|audits|endpoint|event|event-types|failed|heartbeat|integration-intelligence|messages|metadata|metadatashort|metrics|monitor|storagehook)(?=$|[/?"''`\s\)])'; Reason = 'unversioned NimBus REST routes were removed in NimBus 6.0.0; use /api/v1/...' }
 )
+
+# Self-test the stale-API and route regexes against positive (must match) and negative (must not
+# match) fixtures so rule edits never introduce silent misses or false alarms.
+$positiveFixtures = @(
+    'await responseService.SendContinuationRequestToSelf();'
+    'NimBusServiceBusEmulatorHandle handle;'
+    'builder.AddNimBusServiceBusEmulator<Projects.Emulator>("servicebus");'
+    'GET https://localhost:5000/api/app/stats'
+    'var path = "api/app/stats";'
+    'POST /api/failed/search'
+    'POST /api/storagehook/cosmos/MyEndpoint'
+)
+$negativeFixtures = @(
+    '{"DeferredSequenceNumbers":[1,2]}'
+    'await subscriber.Handle(message, messageActions: ma, sessionActions: sa, ct);'
+    'await store.GetEndpointMetrics(DateTime.UtcNow.AddHours(-1), now);'
+    'GET https://localhost:5000/api/v1/app/stats'
+    'GET /api/event-stream'
+    'GET https://erp.example/api/admin/users'
+    'PUT /api/accounts/ACC-1001'
+    'GET https://org.crm.dynamics.com/api/data/v9.2/accounts'
+    'GET https://api.businesscentral.dynamics.com/v2.0/t/e/api/v2.0/companies'
+    'GET /api/connector/dequeue/123'
+)
+foreach ($sample in $positiveFixtures) {
+    $matched = $staleApis | Where-Object { $sample -match $_.Pattern }
+    if (-not $matched) {
+        $failures.Add("check-content.ps1 fixture failed: expected match for '$sample'")
+    }
+}
+foreach ($sample in $negativeFixtures) {
+    $matched = $staleApis | Where-Object { $sample -match $_.Pattern }
+    if ($matched) {
+        $failures.Add("check-content.ps1 fixture failed: unexpected match for '$sample' ($($matched[0].Reason))")
+    }
+}
 $files = Get-ChildItem -LiteralPath $skillRoot -Recurse -File -Include '*.md', '*.cs' |
     Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
 foreach ($stale in $staleApis) {

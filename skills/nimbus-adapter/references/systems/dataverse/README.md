@@ -453,8 +453,9 @@ alternate key doesn't know about. **[proven in production]**
 `snippets/DataverseErrorCodes.cs` classifies by code first, then by status. A 412 can be a duplicate
 or a version conflict, and a platform fault's status was not verified, so the code decides.
 
-**What the failure text contains.** NimBus stores the exception message verbatim on the failed
-message and doesn't mask it. Dataverse's `error.message`, and a plug-in's text above all, can echo
+**What the failure text contains.** NimBus records failure text in message history. Keep personal
+data and request or response bodies out of it. The WebApp scrubs sensitive values for readers
+without PII Reader. Dataverse's `error.message`, and a plug-in's text above all, can echo
 field values. So `error.message` only decides the class (the message fragments in the table); it is
 never copied into the failure.
 

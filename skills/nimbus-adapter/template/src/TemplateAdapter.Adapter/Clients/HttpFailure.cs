@@ -6,12 +6,12 @@ namespace TemplateAdapter.Adapter.Clients;
 /// <summary>
 /// Turns HTTP failures into the <see cref="ExternalSystemException"/> types.
 /// <para>
-/// NimBus stores the exception message verbatim in the audit trail (the failed message's error
-/// text) and does not mask it. Vendor error bodies often echo field values (names, e-mail
-/// addresses), so the failure text never contains the response body: only the operation, the
-/// request method and path (without the query string), the status and the vendor's error code,
-/// reduced to a safe character set. The error code plus the record key in the operation is what
-/// an operator looks up in the external system.
+/// NimBus records failure text in message history. Keep personal data and request or response
+/// bodies out of it. The WebApp scrubs sensitive values for readers without PII Reader. Vendor
+/// error bodies often echo field values (names, e-mail addresses), so the failure text never
+/// contains the response body: only the operation, the request method and path (without the query
+/// string), the status and the vendor's error code, reduced to a safe character set. The error code
+/// plus the record key in the operation is what an operator looks up in the external system.
 /// </para>
 /// </summary>
 internal static class HttpFailure

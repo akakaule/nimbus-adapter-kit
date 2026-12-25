@@ -55,8 +55,9 @@ public sealed record DmfExecutionError(string? RecordId, string? ErrorMessage);
 /// <param name="Record">The message.</param>
 /// <param name="Succeeded"><c>true</c> to complete the handoff, <c>false</c> to fail it.</param>
 /// <param name="ErrorText">
-/// Shown on the failed message in the NimBus WebApp. NimBus stores it verbatim and does not mask it,
-/// so it names record keys and counts only, never F&amp;O's error text.
+/// NimBus records failure text in message history. Keep personal data and request or response
+/// bodies out of it. The WebApp scrubs sensitive values for readers without PII Reader. Names
+/// record keys and counts only, never F&amp;O's error text.
 /// </param>
 /// <param name="ErrorType">A classifier for grouping and alerting.</param>
 public sealed record DmfSettlementDecision(DmfPendingRecord Record, bool Succeeded, string? ErrorText, string? ErrorType);

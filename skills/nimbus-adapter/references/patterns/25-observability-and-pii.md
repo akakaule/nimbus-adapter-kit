@@ -26,10 +26,12 @@ Meanwhile full IDoc XML, reflection dumps and payloads in logs leak personal dat
   masks it for operators without the **PII Reader** role (orthogonal to Owner; granted by a site
   Owner on **Access Control**). Without PII Reader, the WebApp replaces `[Sensitive]` values and
   credential-shaped text in error text, stack traces, log lines and handoff reasons, and refuses
-  payload search, failed-message error-text search and alert rules with an error-text filter
-  (`403`). Still keep personal data out of failure texts and logs: never put request or vendor
-  response bodies into failure texts (`20`; truncating is not enough), and never key records on
-  personal data (paths and operations name the key).
+  payload search and failed-message error-text search (`403`). PII Reader is required to preview or
+  create a rule with an error-text filter, set or change that filter, or change the counting
+  condition while retaining it. Owners can still rename, toggle, retarget, delete or clear the
+  filter without PII Reader. Still keep personal data out of failure texts and logs: never put
+  request or vendor response bodies into failure texts (`20`; truncating is not enough), and never
+  key records on personal data (paths and operations name the key).
 - **Metrics that matter**:
   - upserts by outcome (created, updated, unchanged, owned);
   - lookups and cache hit rate;

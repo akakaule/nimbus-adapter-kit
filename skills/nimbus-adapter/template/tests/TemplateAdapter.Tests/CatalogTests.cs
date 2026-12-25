@@ -120,9 +120,8 @@ public sealed class CatalogTests
     [TestMethod]
     public void EveryEvent_HasValidSensitiveAttributes()
     {
-        // EventJsonMasker validates every [Sensitive] attribute on the catalog (for example,
-        // MaskMode.PartialReveal requires Reveal > 0); an invalid attribute fails WebApp requests
-        // with HTTP 500 at run time.
+        // Constructing EventJsonMasker rejects PartialReveal properties with Reveal <= 0 on public
+        // instance properties of catalog event types.
         _ = new EventJsonMasker(Catalog);
     }
 }

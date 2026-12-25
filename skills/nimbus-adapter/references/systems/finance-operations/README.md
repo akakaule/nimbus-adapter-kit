@@ -476,8 +476,10 @@ Classify into the template's three exception types. The circuit breaker counts o
 - `error.code` is often empty, so the template's `ExternalSystemRejectedException.ErrorCode` is
   rarely useful for F&O.
 - The Infolog in `innererror.message` is what tells an operator why F&O refused the write, but the
-  snippet doesn't copy it into the failure text. NimBus stores that text verbatim and doesn't mask
-  it, and the Infolog can echo field values (the simulator's example names a customer group).
+  snippet doesn't copy it into the failure text. NimBus records failure text in message history.
+  Keep personal data and request or response bodies out of it. The WebApp scrubs sensitive values
+  for readers without PII Reader, and the Infolog can echo field values (the simulator's example
+  names a customer group).
   - The snippet only checks the body for `AxODataWriteException`, to classify the failure. It then
     reports its own code, `AxODataWriteFailed`, because F&O's own `error.code` is usually empty.
   - The failure text names the customer (correlation id or account), the method, the path without
