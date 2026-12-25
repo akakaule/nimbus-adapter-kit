@@ -22,8 +22,12 @@ Meanwhile full IDoc XML, reflection dumps and payloads in logs leak personal dat
 - **Failure text is the operator UI.** The client's message names the operation, request and
   status, plus the system's error (`20`). `MissingReferenceException` names the key and the
   remedy (`14`).
-- **Personal data**: mark it `[Sensitive]` in the catalog, so the WebApp masks it. NimBus does not
-  mask exception texts or logs, so keep personal data out of them: never put request or vendor
+- **Personal data and PII Reader**: mark personal data `[Sensitive]` in the catalog, so the WebApp
+  masks it for operators without the **PII Reader** role (orthogonal to Owner; granted by a site
+  Owner on **Access Control**). Without PII Reader, the WebApp replaces `[Sensitive]` values and
+  credential-shaped text in error text, stack traces, log lines and handoff reasons, and refuses
+  payload search, failed-message error-text search and alert rules with an error-text filter
+  (`403`). Still keep personal data out of failure texts and logs: never put request or vendor
   response bodies into failure texts (`20`; truncating is not enough), and never key records on
   personal data (paths and operations name the key).
 - **Metrics that matter**:

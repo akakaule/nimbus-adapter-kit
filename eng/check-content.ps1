@@ -15,8 +15,8 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $skillRoot = Join-Path $root 'skills'
 $failures = [System.Collections.Generic.List[string]]::new()
 
-# 1. API names that do not exist (or no longer exist) in NimBus 5.x. Keep this list in step with
-#    the NimBus version the template pins.
+# 1. API names and routes that do not exist (or were removed) in NimBus 6.0. Keep this list in step
+#    with the NimBus version the template pins.
 $staleApis = @(
     @{ Pattern = '\bPublishAsync\('; Reason = 'IPublisherClient has Publish(...), not PublishAsync' }
     @{ Pattern = '\bRespondAsync\('; Reason = 'request/reply uses AddRequestHandler + IRequestHandler' }
@@ -25,6 +25,13 @@ $staleApis = @(
     @{ Pattern = '\bIPermanentFailureClassifier\b'; Reason = 'replaced by IFailureDispositionClassifier' }
     @{ Pattern = '\bRuleKey<'; Reason = 'retry rules match exception types: AddExceptionRule<TException>(policy)' }
     @{ Pattern = 'AddExceptionRule\(RuleKey'; Reason = 'retry rules match exception types: AddExceptionRule<TException>(policy)' }
+    @{ Pattern = '\bSendContinuationRequestToSelf\b'; Reason = 'removed in NimBus 6.0.0' }
+    @{ Pattern = '\bDeferredSequenceNumbers\b'; Reason = 'removed from SessionState in NimBus 6.0.0' }
+    @{ Pattern = '\bNimBusServiceBusEmulatorHandle\b'; Reason = 'replaced by NimBusServiceBusEmulatorProjectHandle in NimBus 6.0.0' }
+    @{ Pattern = '\bAddNimBusServiceBusEmulator<'; Reason = 'replaced by AddNimBusServiceBusEmulatorProject(name, projectPath) in NimBus 6.0.0' }
+    @{ Pattern = '\.Handle\([^,\r\n]+,\s*sessionActions\b'; Reason = 'removed in NimBus 6.0.0; pass messageActions before sessionActions' }
+    @{ Pattern = '\bGet(EndpointMetrics|EndpointLatencyMetrics|FailedMessageInsights)\([^,\r\n]+\)'; Reason = 'single-argument IMetricsStore overloads were removed in NimBus 6.0.0; pass (from, to)' }
+    @{ Pattern = '(?<![A-Za-z0-9_/-])/api/(access-control|admin|agent|alert-rules|app|approvals|audits|auth|endpoint|event|event-types|failed|heartbeat|integration-intelligence|me|messages|metadata|metadatashort|metrics|monitor|storagehook)\b'; Reason = 'unversioned NimBus REST routes were removed in NimBus 6.0.0; use /api/v1/...' }
 )
 $files = Get-ChildItem -LiteralPath $skillRoot -Recurse -File -Include '*.md', '*.cs' |
     Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }

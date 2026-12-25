@@ -51,8 +51,8 @@ brackets; adjust it to the actual impact.
 
   See `patterns/21`.
 - [ ] **[High]** **Failure messages are actionable but safe:** operation, method, path (no query
-  string), status and a sanitized error code. Never a request or response body, never secrets.
-  NimBus stores the text unmasked in the audit trail. See `patterns/20` and `patterns/25`.
+  string), status and a sanitized error code. Never a request or response body, never secrets. See
+  `patterns/20` and `patterns/25`.
 - [ ] **[Critical]** **A malformed success is never "not found".** A `200` with `null`, `{}` or no
   `value` collection must throw (Unavailable), not lead to a create. See `patterns/20`.
 - [ ] **[High]** **Retry rules match exception types** (`AddExceptionRule<TException>`), never
@@ -133,5 +133,7 @@ brackets; adjust it to the actual impact.
 - [ ] **[Critical]** **Any HTTP ingress endpoint is authenticated**, and auth is not disabled
   "outside prod". See `patterns/24`.
 - [ ] **[Medium]** **Logs carry correlation ids**, metrics or traces exist, and someone is
-  alerted when the circuit opens. See `patterns/25`.
+  alerted when the circuit opens. Operators who need unmasked `[Sensitive]` fields, payload search,
+  failed-message error-text search or alert rules with an error-text filter have the **PII Reader**
+  role (not included in Owner). See `patterns/25`.
 - [ ] **[Low]** **README and AGENTS.md describe how to build, test, run locally and deploy.**

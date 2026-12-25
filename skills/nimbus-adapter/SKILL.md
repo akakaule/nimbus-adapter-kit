@@ -84,6 +84,6 @@ current Microsoft documentation before you depend on it, and say so in your summ
 
 ## Versions
 
-The template and the patterns target **NimBus 5.15** (`Akaule.NimBus.*` packages) and .NET 10. If
+The template and the patterns target **NimBus 6.0** (`Akaule.NimBus.*` packages) and .NET 10. If
 the adapter pins another NimBus version (`<NimBusVersion>` in `Directory.Packages.props`), check
 API names against that version's source before you use them.

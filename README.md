@@ -93,8 +93,9 @@ Options:
   `--ContractsFeed`.
 - `--InboxStore table` keeps the inbox in Azure Table Storage instead of SQL Server.
 - `--Inbox false` leaves out the inbox.
-- `--NimBusVersion <x.y.z>` pins NimBus (default 5.15.1); match your Resolver and WebApp. The
-  template needs 4.3 or later, and 5.5 or later for the Table inbox.
+- `--NimBusVersion <x.y.z>` pins NimBus (default 6.0.0); match your Resolver and WebApp. Tested
+  down to 5.15.1 in Release (earlier versions hit NuGet audit errors on transitive packages in
+  Release; the APIs themselves need 4.3, or 5.5 for the Table inbox).
 
 ## Quick start with an agent
 

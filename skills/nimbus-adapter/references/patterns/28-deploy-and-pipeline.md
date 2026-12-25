@@ -32,6 +32,9 @@ Adapters were deployed in as many ways as there were adapters:
   - parameters per environment in `main.<env>.bicepparam`.
 - **Pin versions together.** The NimBus package version in `Directory.Packages.props` and the
   `nb` CLI version in the pipeline must match the version the Resolver and WebApp run.
+- **Set the platform environment name.** When your platform pipeline runs `nb infra apply` for a
+  production installation whose resource environment is named `dev` or `development`, pass
+  `--environment-setting prod` so the WebApp applies production purge and simulation rules.
 - **PRs build and test only.** `main` deploys.
 
 ## Tests
