@@ -7,7 +7,7 @@ end. Work through the steps in order and keep the user informed between steps.
 
 - Check `dotnet --version` (needs a .NET 10 SDK) and, for deployment work, `az bicep version`.
 - Find out which NimBus version the customer's environment runs (the Resolver and WebApp). The
-  template defaults to 5.6.0; pass `--NimBusVersion` if it differs. The template needs NimBus 4.3
+  template defaults to 5.15.1; pass `--NimBusVersion` if it differs. The template needs NimBus 4.3
   or later (typed retry rules, the ServiceDefaults and AspireHosting packages), and 5.5 or later
   for `--InboxStore table`.
 - Ask whether the customer keeps the message catalog in a shared **platform package** (a
