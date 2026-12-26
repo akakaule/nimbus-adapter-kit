@@ -25,7 +25,7 @@ subscriber.ConfigureRetryPolicies(policies => policies
         BaseDelay = TimeSpan.FromSeconds(30), MaxDelay = TimeSpan.FromMinutes(10), Jitter = JitterMode.Bounded })
     .AddExceptionRule<MissingReferenceException>(new RetryPolicy { MaxRetries = 3, BaseDelay = TimeSpan.FromSeconds(60) }));
 
-// The server's Retry-After travels on the exception; NimBus never retries sooner than that.
+// The server's Retry-After travels on the exception; NimBus honours Retry-After up to MaxDelay.
 public sealed class ErpThrottledException(string message, TimeSpan? retryAfter)
     : ErpException(message), IRetryAfterHint
 {
@@ -91,8 +91,7 @@ wrapper: `policies.GetRetryPolicy(eventTypeId, new EventContextHandlerException(
 
 ## Provenance
 
-- Typed rules with bounded jitter, a Retry-After hint and no default policy (NimBus BC sample,
-  NimBus 5.15.1 source).
+- Typed rules with bounded jitter, a Retry-After hint and no default policy (NimBus 6.0.0 source).
 - Lock renewal raised to 10 minutes after the ServiceClient retry outlived it, and a per-message
   retry budget (production CE and F&O adapters).
 - Adapters without any retry policy needed an operator for every 429 (production CRM adapters).

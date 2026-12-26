@@ -240,8 +240,9 @@ public sealed class BusinessCentralApiClient(HttpClient http) : IExternalSystemC
 
     /// <summary>
     /// A 200 that is not the expected collection. Unavailable, not "not found": it is usually a proxy,
-    /// gateway or maintenance page, and a later attempt reads the real answer. The text names the
-    /// request and status only, never the body (NimBus stores the message verbatim).
+    /// gateway or maintenance page, and a later attempt reads the real answer. NimBus records failure
+    /// text in message history. Keep personal data and request or response bodies out of it. The
+    /// WebApp scrubs sensitive values for readers without PII Reader.
     /// </summary>
     private static ExternalSystemUnavailableException NotACollection(HttpResponseMessage response, string operation) =>
         new(HttpFailure.DescribeFailure(response, operation, ApiName, errorCode: null)

@@ -81,7 +81,7 @@ dotnet user-secrets set "ExternalSystem:Scope" "https://api.businesscentral.dyna
 
 ## Change detection (BC → bus)
 
-The options are ranked. Whichever you choose, the event you publish carries a deterministic MessageId, and every subscriber uses `UseInbox`. In NimBus 5.15.1 you pass the MessageId with `IPublisherClient.Publish(@event, sessionId, correlationId, messageId)`.
+The options are ranked. Whichever you choose, the event you publish carries a deterministic MessageId, and every subscriber uses `UseInbox`. In NimBus 6.0.0 you pass the MessageId with `IPublisherClient.Publish(@event, sessionId, correlationId, messageId)`.
 
 ### 1. Webhooks: a thin notification, a re-read, a deterministic MessageId
 
@@ -323,14 +323,14 @@ The template's `HttpFailure` classifies failures by HTTP status. This table adds
 
 **What the failure text contains**
 
-- NimBus stores the exception message verbatim on the failed message and doesn't mask it. BC's `error.message` can echo field values, so no failure text from the snippet contains a response body.
+- NimBus records failure text in message history. Keep personal data and request or response bodies out of it. The WebApp scrubs sensitive values for readers without PII Reader. BC's `error.message` can echo field values, so no failure text from the snippet contains a response body.
 - The text names the operation (with the external id), the method, the path without its query string, the status, and BC's `error.code`. The template's `HttpFailure.SanitizeErrorCode` keeps the code only if it looks like one: letters, digits and `_ . -`, at most 64 characters. So `Application_DialogException` and similar codes reach the operator, while free text is dropped.
 - A malformed `200` on the lookup reads "… → 200 OK. The response is not the OData collection the adapter expects".
 
 **Retry-After**
 
 - The client reads `Retry-After` into `ExternalSystemThrottledException.RetryAfter`, which implements NimBus's `IRetryAfterHint`.
-- NimBus waits for the longer of the policy delay (`ThrottledBaseDelaySeconds`, doubling) and that hint, capped at `ThrottledMaxDelaySeconds` (NimBus 5.15.1 source).
+- NimBus waits for the longer of the policy delay (`ThrottledBaseDelaySeconds`, doubling) and that hint, capped at `ThrottledMaxDelaySeconds` (NimBus 6.0.0 source).
 - The NimBus sample keeps the same split: the client reads `Retry-After`, and broker-scheduled retries do the waiting **[proven in the NimBus sample]**.
 
 **Update windows and the circuit breaker**

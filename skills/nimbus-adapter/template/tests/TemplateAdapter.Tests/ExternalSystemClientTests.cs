@@ -113,8 +113,9 @@ public sealed class ExternalSystemClientTests
     [TestMethod]
     public async Task TheFailureText_GivesTheOperatorWhatToActOn_WithoutAnyBody()
     {
-        // NimBus stores the message verbatim in the audit trail and does not mask it; vendor error
-        // texts echo field values. Only operation, request, status and the error code may appear.
+        // NimBus records failure text in message history. Keep personal data and request or
+        // response bodies out of it. The WebApp scrubs sensitive values for readers without PII
+        // Reader. Only operation, request, status and the error code may appear.
         var vendorBody = """{"error":{"code":"Application_FieldValidation","message":"The e-mail 'echoed.secret@fabrikam-marine.example' is invalid."}}""";
         var client = Client(StubHandler.Returning(HttpStatusCode.UnprocessableEntity, vendorBody));
         var account = Account with { Email = "request.secret@fabrikam-marine.example" };

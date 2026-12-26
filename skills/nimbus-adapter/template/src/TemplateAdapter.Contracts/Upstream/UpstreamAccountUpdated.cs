@@ -47,7 +47,7 @@ public class UpstreamAccountUpdated : Event
     public string? CountryCode { get; set; }
 
     /// <summary>The account's general e-mail address.</summary>
-    [Sensitive(Mode = MaskMode.PartialReveal)]
+    [Sensitive]
     [Description("The account's general e-mail address.")]
     public string? Email { get; set; }
 

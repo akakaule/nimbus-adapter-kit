@@ -53,8 +53,8 @@ current Microsoft documentation before you depend on it, and say so in your summ
 2. **Failures are classified in the client.**
    - It throws exactly one of Throttled, Unavailable or Rejected, with a message an operator can
      act on.
-   - The message never contains a request or response body, because NimBus stores it unmasked in
-     the audit trail.
+   - NimBus records failure text in message history. Keep personal data and request or response
+     bodies out of it. The WebApp scrubs sensitive values for readers without PII Reader.
    - A malformed success is Unavailable, never "not found".
    - Handlers never catch-and-swallow.
 3. **Retries belong to NimBus.**
@@ -84,6 +84,6 @@ current Microsoft documentation before you depend on it, and say so in your summ
 
 ## Versions
 
-The template and the patterns target **NimBus 5.15** (`Akaule.NimBus.*` packages) and .NET 10. If
+The template and the patterns target **NimBus 6.0** (`Akaule.NimBus.*` packages) and .NET 10. If
 the adapter pins another NimBus version (`<NimBusVersion>` in `Directory.Packages.props`), check
 API names against that version's source before you use them.

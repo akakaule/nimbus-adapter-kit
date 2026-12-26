@@ -35,7 +35,7 @@ public class BcCustomerUpdated : Event            // producer prefix: Bc, D365, 
     [Required, Description("Customer name.")]
     public string Name { get; set; } = string.Empty;
 
-    [Sensitive(Mode = MaskMode.PartialReveal), Description("Primary e-mail.")]
+    [Sensitive, Description("Primary e-mail.")]
     public string? Email { get; set; }
 }
 ```
@@ -51,8 +51,10 @@ public class BcCustomerUpdated : Event            // producer prefix: Bc, D365, 
   consumer. NimBus's `ValidationMiddleware` on the consumer side checks only the envelope (EventId,
   EventTypeId) and dead-letters messages without one.
 - **`[Sensitive]`** (namespace `NimBus.Core.Messages.PII`; modes `Redact`, `PartialReveal`,
-  `Hash`) on personal data. The WebApp masks it, and an operator without the PII role cannot
-  resubmit a masked payload.
+  `Hash`) on personal data. `Redact` (`***`) is the default (`[Sensitive]`); `PartialReveal` shows
+  the last `Reveal` characters and requires `Reveal > 0` (`[Sensitive(Mode = MaskMode.PartialReveal,
+  Reveal = 4)]`) — use `Redact` for e-mail addresses. The WebApp masks marked fields, and an
+  operator without the PII Reader role cannot resubmit a masked payload.
 - **Commands** (`: Command`) have exactly one consumer
   (`PlatformValidation.ValidateCommandConsumers`). **Replies** are plain DTO classes, not events.
 - **Evolution**: only additive, optional properties. Anything else is a new event (a `V2` suffix)

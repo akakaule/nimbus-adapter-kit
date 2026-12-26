@@ -453,8 +453,9 @@ alternate key doesn't know about. **[proven in production]**
 `snippets/DataverseErrorCodes.cs` classifies by code first, then by status. A 412 can be a duplicate
 or a version conflict, and a platform fault's status was not verified, so the code decides.
 
-**What the failure text contains.** NimBus stores the exception message verbatim on the failed
-message and doesn't mask it. Dataverse's `error.message`, and a plug-in's text above all, can echo
+**What the failure text contains.** NimBus records failure text in message history. Keep personal
+data and request or response bodies out of it. The WebApp scrubs sensitive values for readers
+without PII Reader. Dataverse's `error.message`, and a plug-in's text above all, can echo
 field values. So `error.message` only decides the class (the message fragments in the table); it is
 never copied into the failure.
 
@@ -520,7 +521,7 @@ With NimBus owning retries:
   `ArchitectureTests` enforce that.
 - With `ServiceClient`, set `MaxRetryCount` to 0 or 1 (verify that 0 disables it in your version),
   or prove that `MaxRetryCount × max(RetryPauseTime, Retry-After) + call time` fits inside
-  `NimBusReceiverOptions.MaxAutoLockRenewalDuration`. The default is 5 minutes in NimBus 5.15.1.
+  `NimBusReceiverOptions.MaxAutoLockRenewalDuration`. The default is 5 minutes in NimBus 6.0.0.
 - Production raised the lock renewal to 10 minutes as the stop-gap. **[proven in production]**
 
 ## Concurrency

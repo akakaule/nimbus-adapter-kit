@@ -32,7 +32,8 @@ subscriber.WithCircuitBreaker(circuit =>
   types and inner exceptions). Cancellation on shutdown is never counted.
 - **Worker hosting only.** An Azure Functions trigger cannot be paused (`29`).
 - **`PrefetchCount = 0`.** Prefetched messages would burn delivery attempts on every open cycle.
-- **A short `SessionIdleTimeout`** (seconds) helps half-open probes start promptly.
+- **A short `SessionIdleTimeout`** (NimBus 6.0.0 defaults to 1 s; it was 30 s in 5.x) helps
+  half-open probes start promptly.
 - **Observe it.** Add an `IMessageLifecycleObserver` with `OnCircuitStateChanged` that logs, as
   the template's `CircuitStateLogger` does, or `AddNimBusNotifications(...)` with
   `NotifyOnCircuitOpen`. Alert on the open transition.

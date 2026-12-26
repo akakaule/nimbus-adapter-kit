@@ -3,8 +3,16 @@
 ## 0.2.0 (unreleased)
 
 Fixes from a cross-model (Codex) review of 0.1.0, the template options it found missing, and the
-move to NimBus 5.15.1.
+move to NimBus 6.0.0.
 
+- **NimBus 6.0.0** (was 5.15.1): template default and pin, `SessionIdleTimeout` 1 s default note,
+  PII Reader guidance in pattern 25 and the review checklist, `--environment-setting` note in
+  pattern 28, removed 6.0.0 APIs and unversioned `/api/*` routes in `eng/check-content.ps1`.
+- **Valid `[Sensitive]` attributes on sample events.** Changed `Email` on `UpstreamAccountUpdated`
+  and `ExternalSystemAccountUpdated` (and pattern 01) from `[Sensitive(Mode = MaskMode.PartialReveal)]`
+  (constructing `EventJsonMasker` rejects `PartialReveal` properties with `Reveal <= 0`) to
+  `[Sensitive]` (`MaskMode.Redact`), and added a `CatalogTests` guard using `EventJsonMasker`.
+  Adapters generated from 0.1.0/0.2.0 until now: add `Reveal = <n>` or switch to `[Sensitive]`.
 - **NimBus 5.15.1** (was 5.6.0); Release restores were stopped by NU1903 on `YamlDotNet` 18.1.0
   and `Microsoft.Bcl.Cryptography` 10.0.15.
 - **NimBus 5.6.0** (was 4.2.0). The 4.2.0 pins no longer restored in Release: NuGet audit flags
@@ -39,9 +47,10 @@ move to NimBus 5.15.1.
   - `--Endpoint`: a custom endpoint (topic) name.
   - `--Contracts package`: the catalog from a shared platform package (with its feed mapped in
     NuGet.config, and no topology step in the adapter pipeline).
-- **No personal data in failure texts.** NimBus stores exception messages unmasked in the audit
-  trail. Failure texts now carry operation, method, path (no query), status and a sanitized
-  vendor error code, but no response body.
+- **No personal data in failure texts.** NimBus records failure text in message history. Keep
+  personal data and request or response bodies out of it. The WebApp scrubs sensitive values for
+  readers without PII Reader. Failure texts now carry operation, method, path (no query), status
+  and a sanitized vendor error code, but no response body.
 - **Sanitized error codes.** A vendor error code is kept only if it looks like one (letters,
   digits, `_ . -`, at most 64 characters); free text is dropped.
 - **Malformed successes.** A `200` that isn't the expected shape is Unavailable, never "not found"

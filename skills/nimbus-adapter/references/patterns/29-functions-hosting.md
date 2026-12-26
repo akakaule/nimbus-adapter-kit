@@ -22,8 +22,8 @@ when the circuit breaker opens. Use Functions knowingly:
    **Without this class, `AddNimBusSubscriber` receives nothing and messages stay Pending.**
    - Bind **both** `ServiceBusMessageActions` (settlement) and `ServiceBusSessionMessageActions`
      (session state), and call `subscriber.Handle(message, messageActions, sessionActions)`.
-   - The overload that takes only the session actions is obsolete since NimBus 4.11: it cannot
-     complete or dead-letter, so the handler runs and the message is left unsettled.
+   - The overload that takes only the session actions was removed in NimBus 6.0.0 (obsolete since
+     4.11): it could not complete or dead-letter, leaving the message unsettled.
 3. **A second, non-session `[ServiceBusTrigger]` class** on the `deferredprocessor`
    subscription that calls `DeferredMessageDispatcher.ProcessAsync`. Without it, parked messages
    never replay.
